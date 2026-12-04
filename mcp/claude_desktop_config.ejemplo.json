@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mesa-ayuda-ti": {
+      "command": "node",
+      "args": ["C:/ruta/completa/del/proyecto/mcp/index.js"]
+    }
+  }
+}
