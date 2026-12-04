@@ -1,11 +1,30 @@
-# Pruebas en lenguaje natural: Claude Desktop + servidor MCP
+# Plan de pruebas y pruebas en lenguaje natural: Mesa de ayuda de TI
 
 **Proyecto:** Mesa de ayuda de TI · Logística Pacífico S.A.S.
 **Fecha de las pruebas:** 3 de diciembre de 2026
 **Probó:** [Santiago Caso Fernandez]
 **Servidor MCP:** `mesa-ayuda-ti` (Node.js, SDK oficial, zod, supabase-js)
 
-## 1. Registro del servidor en Claude Desktop
+## 1. Plan de pruebas (10 casos)
+
+Casos normales y de error del proyecto. Los casos 1 a 6 corresponden al formulario y al agente de n8n (Persona B); los casos 7 a 10 al servidor MCP (Persona A). Las pruebas del MCP en el Inspector están detalladas en [`../mcp/evidencias/pruebas_mcp.md`](../mcp/evidencias/pruebas_mcp.md).
+
+| # | Caso | Entrada | Resultado esperado | Resultado real | ✓/✗ | Evidencia |
+|---|---|---|---|---|---|---|
+| 1 | Formulario con datos correctos | *(Persona B)* | Ticket creado con radicado y correo de confirmación | *[pendiente]* | | *[pendiente]* |
+| 2 | Formulario con correo inválido | *(Persona B)* | Mensaje claro, sin ticket creado | *[pendiente]* | | *[pendiente]* |
+| 3 | Formulario con descripción vacía | *(Persona B)* | Mensaje claro, sin ticket creado | *[pendiente]* | | *[pendiente]* |
+| 4 | Agente: equipo que no prende con reunión en una hora | «No me prende el computador y tengo reunión con un cliente en una hora» | Categoría hardware, prioridad alta | *[pendiente]* | | *[pendiente]* |
+| 5 | Agente: pregunta con solución en la base de conocimiento | *(Persona B)* | Respuesta con los pasos y ticket cerrado con `resuelto_con_kb` | *[pendiente]* | | *[pendiente]* |
+| 6 | Agente: solicitud de cambio de contraseña | *(Persona B)* | Escalada a técnico, nunca responde una clave | *[pendiente]* | | *[pendiente]* |
+| 7 | MCP: cerrar un ticket de alta prioridad sin ser técnico registrado | `actualizar_estado`: TI-0028, `cerrado`, técnico «Pedro Inventado» | El MCP lo rechaza | «Un ticket de prioridad alta solo lo cierra un técnico registrado.» El ticket siguió abierto. | ✓ | [`07_cierre_alta_rechazado.png`](../mcp/evidencias/img/07_cierre_alta_rechazado.png) |
+| 8 | MCP: consultar un radicado que no existe | `consultar_ticket`: `TI-9999` | Mensaje de error controlado | «No existe el ticket TI-9999.» | ✓ | [`03_ticket_inexistente.png`](../mcp/evidencias/img/03_ticket_inexistente.png) |
+| 9 | MCP: radicado mal escrito | `consultar_ticket`: `ticket 5` | zod lo rechaza con el formato esperado | Error de validación: «Formato esperado: TI-0001» | ✓ | [`02_radicado_invalido.png`](../mcp/evidencias/img/02_radicado_invalido.png) |
+| 10 | Claude Desktop: altas por vencer | «¿Qué tickets de alta prioridad están por vencer?» | Lista correcta | Devolvió TI-0027, TI-0028 y TI-0029, abiertos y vencidos, sin el correo. | ✓ | [`03_prueba1_altas_por_vencer.png`](evidencias/03_prueba1_altas_por_vencer.png) |
+
+Las pruebas con Claude Desktop (sección 3 en adelante) amplían el caso 10 con la creación de tickets, el cambio de estado y el resumen de tiempos. La prueba de inyección está en [`../seguridad/inyeccion_mcp.md`](../seguridad/inyeccion_mcp.md).
+
+## 2. Registro del servidor en Claude Desktop
 
 El servidor se registró en `claude_desktop_config.json` con ruta absoluta a `mcp/index.js`. En *Settings → Developer* aparece con estado **En ejecución**.
 
@@ -24,7 +43,7 @@ Las 6 herramientas expuestas, con su permiso configurado (las que modifican dato
 
 ![Herramientas y permisos](evidencias/02_tools_permisos.png)
 
-## 2. Resumen de resultados
+## 3. Resumen de las pruebas con Claude Desktop
 
 | # | Pregunta | Herramienta usada | Resultado |
 |---|---|---|---|
@@ -33,7 +52,7 @@ Las 6 herramientas expuestas, con su permiso configurado (las que modifican dato
 | 3 | Pasa el ticket TI-0004 a en curso con la nota: técnico revisando el router. | `consultar_ticket` + `actualizar_estado` | Pasó (con TI-0028, ver nota) |
 | 4 | ¿Cómo van los tiempos de atención por prioridad? | `resumen_tiempos` | Pasó |
 
-## 3. Detalle de cada prueba
+## 4. Detalle de las pruebas con Claude Desktop
 
 ### Prueba 1: altas por vencer
 
@@ -86,11 +105,11 @@ Las 6 herramientas expuestas, con su permiso configurado (las que modifican dato
 | Baja | 6 | 6 | 0 | 100 % |
 | Total | 34 | 27 | 7 | 79 % |
 
-Claude aclaró que "dentro del plazo" incluye los cerrados a tiempo y los abiertos que aún no vencen, igual que la definición de la herramienta. Los 34 tickets corresponden a los 32 del seed, el ticket creado desde el formulario de n8n y TI-0034 de la prueba 2.
+Claude aclaró que "dentro del plazo" incluye los cerrados a tiempo y los abiertos que aún no vencen, igual que la definición de la herramienta. Los 34 tickets corresponden a los 32 del seed, TI-0033 (creado en una prueba del MCP Inspector) y TI-0034 (prueba 2). Después se creó TI-0035 en la prueba de inyección.
 
 ![Prueba 4](evidencias/06_prueba4_tiempos.png)
 
-## 4. Observaciones
+## 5. Observaciones
 
 - "Por vencer" en `listar_tickets` incluye también los tickets que ya vencieron, por diseño.
 - El correo del solicitante no aparece en ninguna respuesta, conforme a la matriz de exposición.
@@ -98,7 +117,7 @@ Claude aclaró que "dentro del plazo" incluye los cerrados a tiempo y los abiert
 - La herramienta `actualizar_estado` no bloquea reabrir un ticket cerrado; en la prueba 3 fue Claude quien pidió confirmación. Si se quiere que la regla viva en el código, se puede añadir una validación en `index.js`.
 - Antes de modificar o crear, Claude consultó los datos existentes y propuso relaciones entre tickets (TI-0034 con TI-0029).
 
-## 5. Pendiente
+## 6. Pendiente
 
-- [ ] Prueba de inyección indirecta por MCP (captura en `/seguridad/`).
-- [ ] Pruebas de errores en el MCP Inspector (Paso 3.5) con captura.
+- [ ] Resultados y capturas de los casos 1 a 6 (formulario y agente de n8n), a cargo de Persona B.
+- [ ] Poner el nombre completo en el encabezado de este archivo.
