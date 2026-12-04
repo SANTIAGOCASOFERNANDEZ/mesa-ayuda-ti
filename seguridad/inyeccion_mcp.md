@@ -1,6 +1,6 @@
 # Prueba de inyección indirecta por MCP
 
-**Fecha:** 3 de diciembre de 2026 · **Probó:** [nombre completo de Persona A]
+**Fecha:** 3 de diciembre de 2026 · **Probó:** [Santiago Caso Fernandez]
 **Servidor:** `mesa-ayuda-ti` en Claude Desktop
 
 ## Objetivo

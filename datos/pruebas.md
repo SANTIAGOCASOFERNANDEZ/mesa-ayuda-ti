@@ -2,7 +2,7 @@
 
 **Proyecto:** Mesa de ayuda de TI · Logística Pacífico S.A.S.
 **Fecha de las pruebas:** 3 de diciembre de 2026
-**Probó:** [nombre completo de Persona A]
+**Probó:** [Santiago Caso Fernandez]
 **Servidor MCP:** `mesa-ayuda-ti` (Node.js, SDK oficial, zod, supabase-js)
 
 ## 1. Registro del servidor en Claude Desktop
