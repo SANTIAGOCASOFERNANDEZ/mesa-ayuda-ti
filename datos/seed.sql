@@ -5,7 +5,7 @@
 insert into tecnicos (nombre, especialidad) values
   ('Técnico Hardware', 'hardware'),
   ('Técnico Software', 'software'),
-  ('Técnico Redes', 'red');
+  ('Técnico Redes', 'red'), ('Técnico Accesos', 'accesos');
 
 -- 2. Base de conocimiento (12 soluciones; no hay solución de cambio de contraseña a propósito)
 insert into base_conocimiento (titulo, categoria, palabras_clave, pasos) values
