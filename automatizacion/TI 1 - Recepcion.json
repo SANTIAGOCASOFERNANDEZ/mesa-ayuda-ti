@@ -191,7 +191,8 @@
           "id": "xjdgnMZvVFaJ8QTZ",
           "name": "SMTP account"
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -217,7 +218,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.4,
       "position": [
-        1344,
+        1504,
         -96
       ],
       "id": "a3f2aa3a-62ac-4ad8-ade3-bdc4a26e5ccd",
@@ -233,7 +234,7 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 2.6,
       "position": [
-        1568,
+        1728,
         -96
       ],
       "id": "49958063-74c0-4cda-95ef-3c23f955c53b",
@@ -281,11 +282,46 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        1120,
+        1280,
         -96
       ],
       "id": "9d289fb0-7120-40c9-a399-a9e4e06d90af",
       "name": "Preparar entrada para TI 2"
+    },
+    {
+      "parameters": {
+        "tableId": "ticket_historial",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "radicado",
+              "fieldValue": "={{ $('Crear ticket1').first().json.radicado }}"
+            },
+            {
+              "fieldId": "autor",
+              "fieldValue": "n8n"
+            },
+            {
+              "fieldId": "nota",
+              "fieldValue": "Falló el correo de confirmación de recepción."
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1072,
+        64
+      ],
+      "id": "5715c383-35fb-4c95-8526-c8b27d9088e7",
+      "name": "Registrar fallo de confirmación",
+      "credentials": {
+        "supabaseApi": {
+          "id": "oHOQ4j5bNGFeH9BQ",
+          "name": "Supabase account"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -349,6 +385,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Registrar fallo de confirmación",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -373,14 +416,29 @@
           }
         ]
       ]
+    },
+    "Registrar fallo de confirmación": {
+      "main": [
+        [
+          {
+            "node": "Preparar entrada para TI 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
-    "binaryMode": "separate"
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "LyOU7BAATaMRAbNx",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
   },
-  "versionId": "6149bc75-7b99-4ba5-aa9a-faccc5c02850",
+  "versionId": "9012155b-12dc-42ff-9117-1e46e9cf4d0b",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "0224d81812d32ee0676f6a1b049c14fca03d3d9a44a0fb64dc04c33dc9a87976"
