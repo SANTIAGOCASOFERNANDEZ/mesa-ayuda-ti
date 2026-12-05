@@ -31,6 +31,7 @@
       "parameters": {
         "modelName": "models/gemini-2.5-flash-lite",
         "options": {
+          "maxOutputTokens": 8192,
           "temperature": 0.2
         }
       },
@@ -82,7 +83,8 @@
         384
       ],
       "id": "98e379ee-79e2-49bf-b677-ad156c8570b8",
-      "name": "AI Agent"
+      "name": "AI Agent",
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -193,11 +195,405 @@
         448
       ],
       "id": "4c45ebfb-5a8b-4352-ada7-bd7a785cdcb8",
-      "name": "HTTP Request",
+      "name": "Bitacora",
       "credentials": {
         "httpCustomAuth": {
           "id": "kz71ZoVrJpxCQLK6",
           "name": "Custom Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "tickets",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "radicado",
+              "condition": "eq",
+              "keyValue": "={{ $('Reglas en código').first().json.radicado }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "categoria",
+              "fieldValue": "={{ $('Reglas en código').first().json.categoria }}"
+            },
+            {
+              "fieldId": "prioridad",
+              "fieldValue": "={{ $('Reglas en código').first().json.prioridad }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1488,
+        288
+      ],
+      "id": "e7a6c2c6-d22d-4e1a-a11d-3849354e566b",
+      "name": "Guardar clasificacion",
+      "credentials": {
+        "supabaseApi": {
+          "id": "oHOQ4j5bNGFeH9BQ",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "162a9ea1-41f1-4178-a7a1-c6ab46b1fc29",
+              "leftValue": "={{ $('Reglas en código').first().json.puedeCerrarConKB }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1712,
+        288
+      ],
+      "id": "8454037e-e817-4b7b-8a6c-0ab1ea304bb7",
+      "name": "Resolver con solucion conocida?"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "base_conocimiento",
+        "limit": 1,
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "id",
+              "condition": "eq",
+              "keyValue": "={{ $('Reglas en código').first().json.solucion_kb_id }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1936,
+        192
+      ],
+      "id": "685c378f-1c2b-45c8-a1bd-0c9688b5d985",
+      "name": "Traer solución",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "oHOQ4j5bNGFeH9BQ",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "pruebaseminario26@gmail.com",
+        "toEmail": "={{ $('Entrada').item.json.correo }}",
+        "subject": "=Solución para tu ticket {{ $('Reglas en código').first().json.radicado }}",
+        "emailFormat": "text",
+        "text": "=Hola,\n\nEncontramos una solución para tu ticket {{ $('Reglas en código').first().json.radicado }}.\n\n{{ $json.titulo }}\n\nSigue estos pasos:\n{{ $json.pasos }}\n\nMesa de ayuda de TI",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        2160,
+        192
+      ],
+      "id": "9da10664-a005-4e30-b301-57ba4af83875",
+      "name": "Enviar solución",
+      "webhookId": "e0abc3b5-e7f5-416b-9fe9-48ba9384587d",
+      "credentials": {
+        "smtp": {
+          "id": "xjdgnMZvVFaJ8QTZ",
+          "name": "SMTP account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "tickets",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "radicado",
+              "condition": "eq",
+              "keyValue": "={{ $('Reglas en código').first().json.radicado }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "estado",
+              "fieldValue": "cerrado"
+            },
+            {
+              "fieldId": "resuelto_con_kb",
+              "fieldValue": "={{ true }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2384,
+        96
+      ],
+      "id": "14ad309c-bb6c-4c14-9f60-51d38dcccff4",
+      "name": "Cerrar con solución",
+      "credentials": {
+        "supabaseApi": {
+          "id": "oHOQ4j5bNGFeH9BQ",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "ticket_historial",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "radicado",
+              "fieldValue": "={{ $('Reglas en código').first().json.radicado }}"
+            },
+            {
+              "fieldId": "autor",
+              "fieldValue": "agente-ia"
+            },
+            {
+              "fieldId": "estado_nuevo",
+              "fieldValue": "cerrado"
+            },
+            {
+              "fieldId": "=nota",
+              "fieldValue": "=Se envió la solución: {{ $('Traer solución').first().json.titulo }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2608,
+        96
+      ],
+      "id": "1ba7611f-acdb-471c-8b0f-39f68024577d",
+      "name": "HIstorial de solución",
+      "credentials": {
+        "supabaseApi": {
+          "id": "oHOQ4j5bNGFeH9BQ",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "tableId": "carga_tecnicos",
+        "returnAll": true
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1936,
+        384
+      ],
+      "id": "ae1c0b3b-6cd6-49dc-af24-c8c169550ff0",
+      "name": "Consultar tecnicos",
+      "alwaysOutputData": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "oHOQ4j5bNGFeH9BQ",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $('Reglas en código').first().json;\nconst lista = $input.all().map(i => i.json);\nconst deLaEspecialidad = lista.filter(t => t.especialidad === r.categoria);\nconst pool = deLaEspecialidad.length ? deLaEspecialidad : lista;\nconst sugerido = pool.find(t => t.id === r.tecnico_sugerido_id);\nconst elegido = sugerido || [...pool].sort((a, b) => a.tickets_activos - b.tickets_activos)[0];\nreturn [{ json: { tecnico: elegido } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        384
+      ],
+      "id": "4e202721-f935-4f71-81f9-67323497d21d",
+      "name": "Elegir tecnico"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "tableId": "tickets",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "radicado",
+              "condition": "eq",
+              "keyValue": "={{ $('Entrada').first().json.radicado }}"
+            }
+          ]
+        },
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "tecnico_id",
+              "fieldValue": "={{ $json.tecnico.id }}"
+            },
+            {
+              "fieldId": "estado",
+              "fieldValue": "={{ $('Reglas en código').first().json.escalar ? 'escalado' : 'abierto' }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2384,
+        384
+      ],
+      "id": "01279013-0582-4026-a726-dfc123e7695b",
+      "name": "Asignar tecnico",
+      "credentials": {
+        "supabaseApi": {
+          "id": "oHOQ4j5bNGFeH9BQ",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "ticket_historial",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "radicado",
+              "fieldValue": "={{ $('Asignar tecnico').first().json.radicado }}"
+            },
+            {
+              "fieldId": "autor",
+              "fieldValue": "agente-ia"
+            },
+            {
+              "fieldId": "nota",
+              "fieldValue": "={{ $('Reglas en código').first().json.resumen }}. Técnico asignado: {{ $('Elegir tecnico').first().json.tecnico.nombre }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        2864,
+        352
+      ],
+      "id": "27334c2c-c529-4811-a325-344ceb6b818e",
+      "name": "Registrar en el historial",
+      "credentials": {
+        "supabaseApi": {
+          "id": "oHOQ4j5bNGFeH9BQ",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "pruebaseminario26@gmail.com",
+        "toEmail": "={{ $('Entrada').first().json.correo }}",
+        "subject": "Asignación de su solicitud",
+        "emailFormat": "text",
+        "text": "=Su solicitud {{ $('Asignar tecnico').first().json.radicado }} fue asignada a {{ $('Elegir tecnico').first().json.tecnico.nombre }}, prioridad {{ $('Asignar tecnico').first().json.prioridad }}.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        3072,
+        352
+      ],
+      "id": "b4f5c59f-3b19-4172-b28e-97832f907483",
+      "name": "Avisar al solicitante",
+      "webhookId": "dc968560-086e-4209-828b-e3eed59e1d5c",
+      "credentials": {
+        "smtp": {
+          "id": "xjdgnMZvVFaJ8QTZ",
+          "name": "SMTP account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Elegir tecnico').first().json.tecnico.telegram_chat_id }}",
+        "text": "=Radicado: {{ $('Asignar tecnico').first().json.radicado }} \nPrioridad: {{ $('Asignar tecnico').first().json.prioridad }} \nCategoría: {{ $('Asignar tecnico').first().json.categoria }} \nResumen: {{ $('Reglas en código').first().json.escalar && /contrase(ñ|n)a|clave|password|restablec|desbloque/.test(String($('Entrada').first().json.descripcion || '').toLowerCase()) ? 'Solicitud de acceso: verificar identidad del usuario' : $('Reglas en código').first().json.resumen }} \nFecha límite: {{ $('Asignar tecnico').first().json.fecha_limite }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2608,
+        384
+      ],
+      "id": "884404d3-6f01-4dee-8f67-5cce9e183ae7",
+      "name": "Avisar al tecnico",
+      "webhookId": "8821be9a-c47d-472b-b882-c32fd10c5423",
+      "credentials": {
+        "telegramApi": {
+          "id": "o7BVRk4ckmm8sYvr",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "8939645398",
+        "text": "=El agente falló con {{ $('Entrada').first().json.radicado }}: clasificar a mano.",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        976,
+        80
+      ],
+      "id": "f4ef5993-32fe-4f36-980a-6736a3cc22ab",
+      "name": "Avisar fallo del agente",
+      "webhookId": "218b1882-dacc-4251-8017-5870aec36549",
+      "credentials": {
+        "telegramApi": {
+          "id": "o7BVRk4ckmm8sYvr",
+          "name": "Telegram account"
         }
       }
     }
@@ -246,7 +642,14 @@
             "index": 0
           },
           {
-            "node": "HTTP Request",
+            "node": "Bitacora",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Avisar fallo del agente",
             "type": "main",
             "index": 0
           }
@@ -285,6 +688,134 @@
           }
         ]
       ]
+    },
+    "Reglas en código": {
+      "main": [
+        [
+          {
+            "node": "Guardar clasificacion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guardar clasificacion": {
+      "main": [
+        [
+          {
+            "node": "Resolver con solucion conocida?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolver con solucion conocida?": {
+      "main": [
+        [
+          {
+            "node": "Traer solución",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Consultar tecnicos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Traer solución": {
+      "main": [
+        [
+          {
+            "node": "Enviar solución",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar solución": {
+      "main": [
+        [
+          {
+            "node": "Cerrar con solución",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cerrar con solución": {
+      "main": [
+        [
+          {
+            "node": "HIstorial de solución",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar tecnicos": {
+      "main": [
+        [
+          {
+            "node": "Elegir tecnico",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Elegir tecnico": {
+      "main": [
+        [
+          {
+            "node": "Asignar tecnico",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Asignar tecnico": {
+      "main": [
+        [
+          {
+            "node": "Avisar al tecnico",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar en el historial": {
+      "main": [
+        [
+          {
+            "node": "Avisar al solicitante",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisar al tecnico": {
+      "main": [
+        [
+          {
+            "node": "Registrar en el historial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
@@ -292,7 +823,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "9cc79eee-6ea9-4657-b5a2-7adad059d5dd",
+  "versionId": "f4e5074e-01ef-42bf-a882-02ccc4e7fbc2",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "0224d81812d32ee0676f6a1b049c14fca03d3d9a44a0fb64dc04c33dc9a87976"
