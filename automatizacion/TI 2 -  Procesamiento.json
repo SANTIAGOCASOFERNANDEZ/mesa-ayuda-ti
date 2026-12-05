@@ -8,8 +8,8 @@
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.3,
       "position": [
-        320,
-        400
+        3536,
+        1280
       ],
       "id": "606f53af-16c5-420c-91ea-750a20223070",
       "name": "Entrada"
@@ -21,10 +21,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1264,
-        288
+        4464,
+        1184
       ],
-      "id": "6cf232ae-7031-47d2-bf92-48904141b09b",
+      "id": "9dc6c460-0014-4938-ac9e-531741ad09e2",
       "name": "Reglas en código"
     },
     {
@@ -38,10 +38,10 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.2,
       "position": [
-        512,
-        608
+        3712,
+        1504
       ],
-      "id": "bd5027f0-c1ca-4cd7-b048-bbba2eee2220",
+      "id": "f51dbc9b-f34c-402c-a162-740474de6912",
       "name": "Google Gemini Chat Model1",
       "credentials": {
         "googlePalmApi": {
@@ -59,10 +59,10 @@
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.3,
       "position": [
-        1104,
-        528
+        4320,
+        1488
       ],
-      "id": "4885fb44-8546-4428-b1dd-e43b1ff1c1f3",
+      "id": "82ebf910-64d8-4e28-a7c5-f5482e5f88dc",
       "name": "Structured Output Parser1"
     },
     {
@@ -79,10 +79,10 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        672,
-        384
+        3872,
+        1280
       ],
-      "id": "98e379ee-79e2-49bf-b677-ad156c8570b8",
+      "id": "a9ff6275-50d7-4aeb-9be9-3ce5bba91a5f",
       "name": "AI Agent",
       "onError": "continueErrorOutput"
     },
@@ -106,10 +106,10 @@
       "type": "n8n-nodes-base.httpRequestTool",
       "typeVersion": 4.5,
       "position": [
-        688,
-        672
+        3888,
+        1568
       ],
-      "id": "55f1b921-2f4b-412c-8c02-47a1ef49b1aa",
+      "id": "d0aaeee0-b903-410d-9e21-40e436bebebe",
       "name": "buscar_en_base_conocimiento",
       "credentials": {
         "httpCustomAuth": {
@@ -142,10 +142,10 @@
       "type": "n8n-nodes-base.httpRequestTool",
       "typeVersion": 4.5,
       "position": [
-        1056,
-        736
+        4256,
+        1632
       ],
-      "id": "837cd447-a73d-4423-ad9c-eaf54181dfad",
+      "id": "1c98b521-37a2-4f65-aae3-86394f6d074a",
       "name": "tickets_abiertos_del_solicitante",
       "credentials": {
         "httpCustomAuth": {
@@ -165,10 +165,10 @@
       "type": "n8n-nodes-base.httpRequestTool",
       "typeVersion": 4.5,
       "position": [
-        864,
-        720
+        4064,
+        1616
       ],
-      "id": "f1462a02-b77f-4a14-a502-899676be737b",
+      "id": "00c51142-26e4-4f5a-9e7a-e7fd03da7585",
       "name": "carga_tecnicos",
       "credentials": {
         "httpCustomAuth": {
@@ -191,10 +191,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        1360,
-        448
+        4560,
+        1344
       ],
-      "id": "4c45ebfb-5a8b-4352-ada7-bd7a785cdcb8",
+      "id": "ca6fce69-54fc-4cb9-98be-08cd975e7d09",
       "name": "Bitacora",
       "credentials": {
         "httpCustomAuth": {
@@ -232,10 +232,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        1488,
-        288
+        4688,
+        1184
       ],
-      "id": "e7a6c2c6-d22d-4e1a-a11d-3849354e566b",
+      "id": "6f46515e-36ee-4714-b1a2-2fe475acc373",
       "name": "Guardar clasificacion",
       "credentials": {
         "supabaseApi": {
@@ -272,10 +272,10 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        1712,
-        288
+        4912,
+        1184
       ],
-      "id": "8454037e-e817-4b7b-8a6c-0ab1ea304bb7",
+      "id": "a208ff7e-4ccd-49a3-8ca5-866a268e1bd8",
       "name": "Resolver con solucion conocida?"
     },
     {
@@ -296,10 +296,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        1936,
-        192
+        5136,
+        1088
       ],
-      "id": "685c378f-1c2b-45c8-a1bd-0c9688b5d985",
+      "id": "87717a8a-9789-4675-9087-ae81331bec8a",
       "name": "Traer solución",
       "alwaysOutputData": true,
       "credentials": {
@@ -321,12 +321,12 @@
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
       "position": [
-        2160,
-        192
+        5360,
+        1088
       ],
-      "id": "9da10664-a005-4e30-b301-57ba4af83875",
+      "id": "0f54ca46-85e2-4f81-8251-02f269b40af4",
       "name": "Enviar solución",
-      "webhookId": "e0abc3b5-e7f5-416b-9fe9-48ba9384587d",
+      "webhookId": "77dc1c97-7911-4163-a56f-cd8b9da674bc",
       "credentials": {
         "smtp": {
           "id": "xjdgnMZvVFaJ8QTZ",
@@ -364,10 +364,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        2384,
-        96
+        5584,
+        992
       ],
-      "id": "14ad309c-bb6c-4c14-9f60-51d38dcccff4",
+      "id": "b1b2f3ca-20c1-401c-aad9-9776afe73abc",
       "name": "Cerrar con solución",
       "credentials": {
         "supabaseApi": {
@@ -403,10 +403,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        2608,
-        96
+        5808,
+        992
       ],
-      "id": "1ba7611f-acdb-471c-8b0f-39f68024577d",
+      "id": "39e3615b-740e-4f23-8aa9-17f34faa4b44",
       "name": "HIstorial de solución",
       "credentials": {
         "supabaseApi": {
@@ -424,10 +424,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        1936,
-        384
+        5136,
+        1280
       ],
-      "id": "ae1c0b3b-6cd6-49dc-af24-c8c169550ff0",
+      "id": "3da8ce1f-e149-4ac2-903b-2df9571712e3",
       "name": "Consultar tecnicos",
       "alwaysOutputData": true,
       "credentials": {
@@ -444,10 +444,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2160,
-        384
+        5360,
+        1280
       ],
-      "id": "4e202721-f935-4f71-81f9-67323497d21d",
+      "id": "c1d87667-1863-48b1-9ee6-9d60c2214d62",
       "name": "Elegir tecnico"
     },
     {
@@ -479,10 +479,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        2384,
-        384
+        5584,
+        1280
       ],
-      "id": "01279013-0582-4026-a726-dfc123e7695b",
+      "id": "7041f327-a216-48a0-8655-7612bb015004",
       "name": "Asignar tecnico",
       "credentials": {
         "supabaseApi": {
@@ -514,10 +514,10 @@
       "type": "n8n-nodes-base.supabase",
       "typeVersion": 1,
       "position": [
-        2864,
-        352
+        6064,
+        1248
       ],
-      "id": "27334c2c-c529-4811-a325-344ceb6b818e",
+      "id": "41aa1c7f-e91b-4b3c-8f4c-5be1853fe207",
       "name": "Registrar en el historial",
       "credentials": {
         "supabaseApi": {
@@ -538,12 +538,12 @@
       "type": "n8n-nodes-base.emailSend",
       "typeVersion": 2.1,
       "position": [
-        3072,
-        352
+        6272,
+        1248
       ],
-      "id": "b4f5c59f-3b19-4172-b28e-97832f907483",
+      "id": "f2bc6c37-658e-4feb-ad32-854536ee897d",
       "name": "Avisar al solicitante",
-      "webhookId": "dc968560-086e-4209-828b-e3eed59e1d5c",
+      "webhookId": "181a3fac-a36f-4405-9318-29bff197353e",
       "credentials": {
         "smtp": {
           "id": "xjdgnMZvVFaJ8QTZ",
@@ -561,12 +561,12 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        2608,
-        384
+        5808,
+        1280
       ],
-      "id": "884404d3-6f01-4dee-8f67-5cce9e183ae7",
+      "id": "fda9f628-9c42-4df4-b757-9b5e9949dfc3",
       "name": "Avisar al tecnico",
-      "webhookId": "8821be9a-c47d-472b-b882-c32fd10c5423",
+      "webhookId": "5e8ed4c6-994e-4ca3-8527-024a12159e51",
       "credentials": {
         "telegramApi": {
           "id": "o7BVRk4ckmm8sYvr",
@@ -578,22 +578,127 @@
     {
       "parameters": {
         "chatId": "8939645398",
-        "text": "=El agente falló con {{ $('Entrada').first().json.radicado }}: clasificar a mano.",
+        "text": "=Clasificar manualmente el ticket {{ $('Entrada').first().json.radicado }}.",
         "additionalFields": {}
       },
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        976,
-        80
+        4528,
+        896
       ],
-      "id": "f4ef5993-32fe-4f36-980a-6736a3cc22ab",
+      "id": "a9ea8116-e077-4702-bb13-2ace7b516a41",
       "name": "Avisar fallo del agente",
-      "webhookId": "218b1882-dacc-4251-8017-5870aec36549",
+      "webhookId": "cfebe0cf-77e1-4816-b971-5d60585d0d23",
       "credentials": {
         "telegramApi": {
           "id": "o7BVRk4ckmm8sYvr",
           "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "ticket_historial",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "radicado",
+              "fieldValue": "={{ $('Entrada').first().json.radicado }}"
+            },
+            {
+              "fieldId": "autor",
+              "fieldValue": "n8n"
+            },
+            {
+              "fieldId": "nota",
+              "fieldValue": "Falló la clasificación automática. Clasificar manualmente."
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        4208,
+        896
+      ],
+      "id": "92b3d2fd-7c97-493a-b9be-87b5c3ed0d26",
+      "name": "Registrar fallo del agente",
+      "credentials": {
+        "supabaseApi": {
+          "id": "oHOQ4j5bNGFeH9BQ",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "ticket_historial",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "radicado",
+              "fieldValue": "={{ $('Asignar tecnico').first().json.radicado }}"
+            },
+            {
+              "fieldId": "autor",
+              "fieldValue": "n8n"
+            },
+            {
+              "fieldId": "nota",
+              "fieldValue": "Falló el aviso al técnico por Telegram."
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        5968,
+        1504
+      ],
+      "id": "ca139021-0b7c-4292-b3a7-c04fbc9a9679",
+      "name": "Registrar fallo de Telegram",
+      "credentials": {
+        "supabaseApi": {
+          "id": "oHOQ4j5bNGFeH9BQ",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "tableId": "ticket_historial",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "radicado",
+              "fieldValue": "={{ $('Asignar tecnico').first().json.radicado }}"
+            },
+            {
+              "fieldId": "autor",
+              "fieldValue": "n8n"
+            },
+            {
+              "fieldId": "nota",
+              "fieldValue": "Falló el correo de asignación al solicitante."
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        6432,
+        1472
+      ],
+      "id": "984dfe84-5509-4e60-9f1a-5409ded3e0b6",
+      "name": "Registrar fallo de aviso al solicitante",
+      "credentials": {
+        "supabaseApi": {
+          "id": "oHOQ4j5bNGFeH9BQ",
+          "name": "Supabase account"
         }
       }
     }
@@ -649,7 +754,7 @@
         ],
         [
           {
-            "node": "Avisar fallo del agente",
+            "node": "Registrar fallo del agente",
             "type": "main",
             "index": 0
           }
@@ -814,16 +919,61 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Registrar fallo de Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar fallo del agente": {
+      "main": [
+        [
+          {
+            "node": "Avisar fallo del agente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar fallo de Telegram": {
+      "main": [
+        [
+          {
+            "node": "Registrar en el historial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avisar al solicitante": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Registrar fallo de aviso al solicitante",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     }
   },
-  "active": false,
+  "active": true,
   "settings": {
     "executionOrder": "v1",
-    "binaryMode": "separate"
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "LyOU7BAATaMRAbNx",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
   },
-  "versionId": "f4e5074e-01ef-42bf-a882-02ccc4e7fbc2",
+  "versionId": "536756a8-2de1-4a36-a583-80cba0301be4",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "0224d81812d32ee0676f6a1b049c14fca03d3d9a44a0fb64dc04c33dc9a87976"
