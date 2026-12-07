@@ -342,7 +342,7 @@
           "name": "SMTP account"
         }
       },
-      "onError": "continueErrorOutput"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -559,7 +559,7 @@
           "name": "SMTP account"
         }
       },
-      "onError": "continueErrorOutput"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -582,7 +582,7 @@
           "name": "Telegram account"
         }
       },
-      "onError": "continueErrorOutput"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -634,76 +634,6 @@
       ],
       "id": "92b3d2fd-7c97-493a-b9be-87b5c3ed0d26",
       "name": "Registrar fallo del agente",
-      "credentials": {
-        "supabaseApi": {
-          "id": "oHOQ4j5bNGFeH9BQ",
-          "name": "Supabase account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "tableId": "ticket_historial",
-        "fieldsUi": {
-          "fieldValues": [
-            {
-              "fieldId": "radicado",
-              "fieldValue": "={{ $('Asignar tecnico').first().json.radicado }}"
-            },
-            {
-              "fieldId": "autor",
-              "fieldValue": "n8n"
-            },
-            {
-              "fieldId": "nota",
-              "fieldValue": "Falló el aviso al técnico por Telegram."
-            }
-          ]
-        }
-      },
-      "type": "n8n-nodes-base.supabase",
-      "typeVersion": 1,
-      "position": [
-        5968,
-        1504
-      ],
-      "id": "ca139021-0b7c-4292-b3a7-c04fbc9a9679",
-      "name": "Registrar fallo de Telegram",
-      "credentials": {
-        "supabaseApi": {
-          "id": "oHOQ4j5bNGFeH9BQ",
-          "name": "Supabase account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "tableId": "ticket_historial",
-        "fieldsUi": {
-          "fieldValues": [
-            {
-              "fieldId": "radicado",
-              "fieldValue": "={{ $('Asignar tecnico').first().json.radicado }}"
-            },
-            {
-              "fieldId": "autor",
-              "fieldValue": "n8n"
-            },
-            {
-              "fieldId": "nota",
-              "fieldValue": "Falló el correo de asignación al solicitante."
-            }
-          ]
-        }
-      },
-      "type": "n8n-nodes-base.supabase",
-      "typeVersion": 1,
-      "position": [
-        6432,
-        1472
-      ],
-      "id": "984dfe84-5509-4e60-9f1a-5409ded3e0b6",
-      "name": "Registrar fallo de aviso al solicitante",
       "credentials": {
         "supabaseApi": {
           "id": "oHOQ4j5bNGFeH9BQ",
@@ -929,13 +859,7 @@
             "index": 0
           }
         ],
-        [
-          {
-            "node": "Registrar fallo de Telegram",
-            "type": "main",
-            "index": 0
-          }
-        ]
+        []
       ]
     },
     "Registrar fallo del agente": {
@@ -949,27 +873,10 @@
         ]
       ]
     },
-    "Registrar fallo de Telegram": {
-      "main": [
-        [
-          {
-            "node": "Registrar en el historial",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Avisar al solicitante": {
       "main": [
         [],
-        [
-          {
-            "node": "Registrar fallo de aviso al solicitante",
-            "type": "main",
-            "index": 0
-          }
-        ]
+        []
       ]
     }
   },
@@ -982,7 +889,7 @@
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "8c70d5b5-67f0-4002-9ce5-70f7a4dcad3a",
+  "versionId": "17264bf4-9e8f-4ba0-9853-f1763d75328a",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "0224d81812d32ee0676f6a1b049c14fca03d3d9a44a0fb64dc04c33dc9a87976"
