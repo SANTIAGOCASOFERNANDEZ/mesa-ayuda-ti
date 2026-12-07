@@ -192,7 +192,7 @@
           "name": "SMTP account"
         }
       },
-      "onError": "continueErrorOutput"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -282,46 +282,11 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        1280,
+        1216,
         -96
       ],
       "id": "9d289fb0-7120-40c9-a399-a9e4e06d90af",
       "name": "Preparar entrada para TI 2"
-    },
-    {
-      "parameters": {
-        "tableId": "ticket_historial",
-        "fieldsUi": {
-          "fieldValues": [
-            {
-              "fieldId": "radicado",
-              "fieldValue": "={{ $('Crear ticket1').first().json.radicado }}"
-            },
-            {
-              "fieldId": "autor",
-              "fieldValue": "n8n"
-            },
-            {
-              "fieldId": "nota",
-              "fieldValue": "Falló el correo de confirmación de recepción."
-            }
-          ]
-        }
-      },
-      "type": "n8n-nodes-base.supabase",
-      "typeVersion": 1,
-      "position": [
-        1072,
-        64
-      ],
-      "id": "5715c383-35fb-4c95-8526-c8b27d9088e7",
-      "name": "Registrar fallo de confirmación",
-      "credentials": {
-        "supabaseApi": {
-          "id": "oHOQ4j5bNGFeH9BQ",
-          "name": "Supabase account"
-        }
-      }
     }
   ],
   "pinData": {},
@@ -386,13 +351,7 @@
             "index": 0
           }
         ],
-        [
-          {
-            "node": "Registrar fallo de confirmación",
-            "type": "main",
-            "index": 0
-          }
-        ]
+        []
       ]
     },
     "Call 'TI 2 -  Procesamiento'": {
@@ -416,17 +375,6 @@
           }
         ]
       ]
-    },
-    "Registrar fallo de confirmación": {
-      "main": [
-        [
-          {
-            "node": "Preparar entrada para TI 2",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
     }
   },
   "active": true,
@@ -438,7 +386,7 @@
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "1a2634ef-85e4-4006-aee3-0552f49ceb83",
+  "versionId": "d69db22c-9ee9-4d6a-a650-d602971bcd71",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "0224d81812d32ee0676f6a1b049c14fca03d3d9a44a0fb64dc04c33dc9a87976"
