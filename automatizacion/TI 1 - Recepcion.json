@@ -63,7 +63,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const datos = $input.first().json;\n\nconst nombre = String(datos['Nombre '] ?? '').trim();\nconst correo = String(datos['Correo'] ?? '').trim().toLowerCase();\nconst area = String(datos['Area'] ?? '').trim();\nconst descripcion = String(datos['Descripcion del problema'] ?? '').trim();\n\nconst areas = ['Contabilidad', 'Bodega', 'Ventas', 'Gerencia', 'Talento Humano', 'Otra'];\nconst errores = [];\n\nif (nombre.length < 3) {\n  errores.push('Escribe un nombre de al menos 3 caracteres.');\n}\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(correo)) {\n  errores.push('Revisa la dirección de correo.');\n}\nif (!areas.includes(area)) {\n  errores.push('Selecciona un área de la lista.');\n}\nif (descripcion.length < 10 || descripcion.length > 1000) {\n  errores.push('Describe el problema usando entre 10 y 1000 caracteres.');\n}\n\nreturn [{ json: { nombre, correo, area, descripcion, errores, ok: errores.length === 0 } }];"
+        "jsCode": "const datos = $input.first().json;\n\nconst nombre = String(datos['Nombre '] ?? '').trim();\nconst correo = String(datos['Correo'] ?? '').trim().toLowerCase();\nconst area = String(datos['Area'] ?? '').trim();\nconst descripcion = String(datos['Descripcion del problema'] ?? '').trim();\n\nconst areas = ['Contabilidad', 'Bodega', 'Ventas', 'Gerencia', 'Talento Humano', 'Otra'];\nconst errores = [];\n\nif (nombre.length <= 3) {\n  errores.push('Escribe un nombre de al menos 3 caracteres.');\n}\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(correo)) {\n  errores.push('Revisa la dirección de correo.');\n}\nif (!areas.includes(area)) {\n  errores.push('Selecciona un área de la lista.');\n}\nif (descripcion.length < 10 || descripcion.length > 1000) {\n  errores.push('Describe el problema usando entre 10 y 1000 caracteres.');\n}\n\nreturn [{ json: { nombre, correo, area, descripcion, errores, ok: errores.length === 0 } }];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -438,7 +438,7 @@
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "9012155b-12dc-42ff-9117-1e46e9cf4d0b",
+  "versionId": "1a2634ef-85e4-4006-aee3-0552f49ceb83",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "0224d81812d32ee0676f6a1b049c14fca03d3d9a44a0fb64dc04c33dc9a87976"
