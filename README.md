@@ -8,8 +8,8 @@ Sistema que recibe solicitudes de soporte de los empleados, las clasifica con un
 
 | Nombre completo | Rol | Carpetas |
 |---|---|---|
-| [Santiago Caso Fernandez] | Datos, calidad y documentación; servidor MCP | `/datos`, `/mcp`, `/seguridad/matriz_exposicion.md`, `/seguridad/inyeccion_mcp.md`, este README |
-| [Francisco Javier Renteria] | Integración y automatización (n8n) y agente de IA | `/automatizacion`, `/agente`, `/seguridad/prueba_inyeccion.md` |
+| Santiago Caso Fernandez | Datos, calidad y documentación; servidor MCP | `/datos`, `/mcp`, `/seguridad/matriz_exposicion.md`, `/seguridad/inyeccion_mcp.md`, este README |
+| Francisco Javier Renteria | Integración y automatización (n8n) y agente de IA | `/automatizacion`, `/agente`, `/seguridad/prueba_inyeccion.md` |
 
 ## El caso
 
@@ -72,7 +72,7 @@ Requisitos: Node.js 20 o superior, una cuenta de Supabase y Claude Desktop.
    npm install
    cp .env.example .env
    ```
-   Edita `.env` con tu `SUPABASE_URL` y `SUPABASE_SERVICE_KEY`. Este archivo no se sube al repositorio.
+   Edita `.env` con tu `SUPABASE_URL` y `SUPABASE_SERVICE_KEY`. Este archivo no se sube al repositorio. En Windows PowerShell, el equivalente de `cp` es `copy .env.example .env`.
 4. **Probar en el MCP Inspector.**
    ```bash
    npx @modelcontextprotocol/inspector node index.js
@@ -102,14 +102,16 @@ Cada fila corresponde a una ayuda de IA que se usó en el proyecto, qué se acep
 
 | Fecha | Quién | Herramienta | Para qué | Qué se aceptó o cambió |
 |---|---|---|---|---|
-| 2026-12-03 | Persona A | Claude | Orientación para registrar el servidor MCP en Claude Desktop y diagnosticar por qué no aparecía | Se aceptó el diagnóstico: dotenv imprimía una línea por la salida estándar y rompía el protocolo MCP. Se aplicó `quiet: true` en `dotenv.config` de `mcp/index.js` |
-| 2026-12-03 | Persona A | Claude | Plan de pruebas en lenguaje natural y plantilla de `datos/pruebas.md` | Se aceptó la estructura; se ejecutaron las pruebas y se reemplazaron los resultados por los reales. Se cambió la prueba 3 (TI-0004 estaba cerrado) y se repitió con TI-0028 |
-| 2026-12-03 | Persona A | Claude | Redacción de `seguridad/matriz_exposicion.md` y `seguridad/inyeccion_mcp.md` | Se aceptó la estructura de la guía; se completó con los resultados y capturas propias |
-
-| *[fecha]* | Persona A | *[herramienta]* | Esquema SQL, triggers y vistas de indicadores (`datos/esquema.sql`, `datos/indicadores.sql`) | *[completar]* |
-| *[fecha]* | Persona A | *[herramienta]* | Datos de prueba (`datos/seed.sql`) y base de conocimiento | *[completar]* |
-| *[fecha]* | Persona A | *[herramienta]* | Código del servidor MCP (`mcp/index.js`) | *[completar]* |
-| *[fecha]* | Persona B | *[herramienta]* | *[completar con lo de n8n y el agente]* | *[completar]* |
+| 2026-12-03 | Santiago | Claude | Orientación para registrar el servidor MCP en Claude Desktop y diagnosticar por qué no aparecía | Se aceptó el diagnóstico: dotenv imprimía una línea por la salida estándar y rompía el protocolo MCP. Se aplicó `quiet: true` en `dotenv.config` de `mcp/index.js` |
+| 2026-12-03 | Santiago | Claude | Plan de pruebas en lenguaje natural y plantilla de `datos/pruebas.md` | Se aceptó la estructura; se ejecutaron las pruebas y se reemplazaron los resultados por los reales. Se cambió la prueba 3 (TI-0004 estaba cerrado) y se repitió con TI-0028 |
+| 2026-12-03 | Santiago | Claude | Redacción de `seguridad/matriz_exposicion.md` y `seguridad/inyeccion_mcp.md` | Se aceptó la estructura de la guía; se completó con los resultados y capturas propias |
+| 2026-12-03 | Santiago | Claude | Corrección de errores de Git (los `git add` se ejecutaron desde la carpeta equivocada) y revisión de claves antes de subir | Se aceptó la secuencia de comandos; se revisó con `git grep` que no hubiera claves en lo preparado |
+| 2026-12-05 | Santiago | Claude | Diagnóstico del fallo del aviso por Telegram: la tabla `tecnicos` tenía filas duplicadas sin `telegram_chat_id` | Se aceptó el diagnóstico; se reasignaron los tickets afectados, se eliminaron los duplicados y se comprobó el resultado en Supabase |
+| 2026-12-05 | Santiago | Claude | Tablero de indicadores en Google Sheets (libro con una pestaña por indicador y gráfico por categoría) | Se aceptó la estructura; se cargaron los valores reales de las vistas `ind_*` y se actualizaron tras las pruebas finales |
+| *[fecha]* | Santiago | *[herramienta]* | Esquema SQL, triggers y vistas de indicadores (`datos/esquema.sql`, `datos/indicadores.sql`) | *[completar]* |
+| *[fecha]* | Santiago | *[herramienta]* | Datos de prueba (`datos/seed.sql`) y base de conocimiento | *[completar]* |
+| *[fecha]* | Santiago | *[herramienta]* | Código del servidor MCP (`mcp/index.js`) | *[completar]* |
+| 2026-12 | Francisco | IA generativa (confirmar herramienta) | Flujo de n8n (formulario, validaciones, notificaciones), prompt y salida estructurada del agente de clasificación, y bitácora de decisiones | Se aceptó la estructura propuesta; se probó y ajustó con casos propios (tickets de hardware, software, red y accesos) y se corrigieron los fallos encontrados, como el aviso de Telegram |
 
 ## Seguridad
 
