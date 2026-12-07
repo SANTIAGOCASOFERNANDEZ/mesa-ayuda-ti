@@ -29,7 +29,7 @@
     },
     {
       "parameters": {
-        "modelName": "models/gemini-2.5-flash-lite",
+        "modelName": "models/gemini-3.5-flash",
         "options": {
           "maxOutputTokens": 8192,
           "temperature": 0.2
@@ -183,6 +183,15 @@
         "url": "https://xyviifkxwqdyftryqylu.supabase.co/rest/v1/bitacora_agente",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpCustomAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Prefer",
+              "value": "=return=representation"
+            }
+          ]
+        },
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ {\n  radicado: $json.radicado,\n  entrada: $('Entrada').first().json.descripcion,\n  salida_json: $json,\n  escalado: $json.escalar,\n  motivo: $json.motivo\n} }}",
@@ -191,8 +200,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        4560,
-        1344
+        4688,
+        1392
       ],
       "id": "ca6fce69-54fc-4cb9-98be-08cd975e7d09",
       "name": "Bitacora",
@@ -745,11 +754,6 @@
             "node": "Reglas en código",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Bitacora",
-            "type": "main",
-            "index": 0
           }
         ],
         [
@@ -799,6 +803,11 @@
         [
           {
             "node": "Guardar clasificacion",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Bitacora",
             "type": "main",
             "index": 0
           }
@@ -973,7 +982,7 @@
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "49c44ea8-380e-4595-b089-988a7547781f",
+  "versionId": "8c70d5b5-67f0-4002-9ce5-70f7a4dcad3a",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "0224d81812d32ee0676f6a1b049c14fca03d3d9a44a0fb64dc04c33dc9a87976"
