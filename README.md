@@ -90,6 +90,7 @@ Requisitos: Node.js 20 o superior, una cuenta de Supabase y Claude Desktop.
 | Matriz de exposición del MCP | [`seguridad/matriz_exposicion.md`](seguridad/matriz_exposicion.md) |
 | Prueba de inyección por MCP | [`seguridad/inyeccion_mcp.md`](seguridad/inyeccion_mcp.md) |
 | Prueba de inyección sobre el agente | [`seguridad/prueba_inyeccion.md`](seguridad/prueba_inyeccion.md) |
+| Tablero de indicadores | [Google Sheets](https://docs.google.com/spreadsheets/d/1o0wCW_QgXyxk4GVK3YW_WLy5EcJ3JW7UgXBH_TeTge4/edit?usp=sharing) · capturas en [`datos/evidencias/`](datos/evidencias/) |
 
 ## Video de demostración
 
