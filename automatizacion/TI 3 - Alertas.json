@@ -1,0 +1,65 @@
+{
+  "name": "TI 3 - Alertas",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        -48
+      ],
+      "id": "1aa1699a-bd8a-4901-be94-78ac68fd8b95",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "chatId": "8939645398",
+        "text": "=Falló {{ $json.workflow.name }} en el nodo {{ $json.execution?.lastNodeExecuted ?? $json.trigger?.error?.node?.name ?? 'disparador' }}. Revisar la ejecución en n8n",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        160,
+        -48
+      ],
+      "id": "730250d9-af5a-452f-9e0d-21db1ad8c31a",
+      "name": "Mensaje de Error",
+      "webhookId": "e094a124-4dac-460f-9b2c-f6a4f4909b22",
+      "credentials": {
+        "telegramApi": {
+          "id": "o7BVRk4ckmm8sYvr",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Mensaje de Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6caf5f24-8777-48b7-9446-5515003c7258",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0224d81812d32ee0676f6a1b049c14fca03d3d9a44a0fb64dc04c33dc9a87976"
+  },
+  "nodeGroups": [],
+  "id": "LyOU7BAATaMRAbNx",
+  "tags": []
+}

@@ -1,0 +1,449 @@
+{
+  "name": "TI 1 - Recepcion",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Mesa de Ayuda",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nombre ",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Correo",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Area",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Contabilidad"
+                  },
+                  {
+                    "option": "Bodega"
+                  },
+                  {
+                    "option": "Ventas"
+                  },
+                  {
+                    "option": "Gerencia"
+                  },
+                  {
+                    "option": "Talento Humano"
+                  },
+                  {
+                    "option": "Otra"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Descripcion del problema",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        0,
+        0
+      ],
+      "id": "49db53fa-5440-46ab-ab6e-869c71298220",
+      "name": "Formulario",
+      "webhookId": "92498252-ae61-4d7d-9d5e-aa5129295827"
+    },
+    {
+      "parameters": {
+        "jsCode": "const datos = $input.first().json;\n\nconst nombre = String(datos['Nombre '] ?? '').trim();\nconst correo = String(datos['Correo'] ?? '').trim().toLowerCase();\nconst area = String(datos['Area'] ?? '').trim();\nconst descripcion = String(datos['Descripcion del problema'] ?? '').trim();\n\nconst areas = ['Contabilidad', 'Bodega', 'Ventas', 'Gerencia', 'Talento Humano', 'Otra'];\nconst errores = [];\n\nif (nombre.length <= 3) {\n  errores.push('Escribe un nombre de al menos 3 caracteres.');\n}\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(correo)) {\n  errores.push('Revisa la dirección de correo.');\n}\nif (!areas.includes(area)) {\n  errores.push('Selecciona un área de la lista.');\n}\nif (descripcion.length < 10 || descripcion.length > 1000) {\n  errores.push('Describe el problema usando entre 10 y 1000 caracteres.');\n}\n\nreturn [{ json: { nombre, correo, area, descripcion, errores, ok: errores.length === 0 } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "94d101d5-e3a9-4a89-8e5e-1df5a32d0889",
+      "name": "Limpieza"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "efd46781-a4f9-47a1-a260-44835f4f808c",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "={{ $json.ok }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "e51b605a-b9e3-4724-aca7-2685c15232c2",
+      "name": "IF - Datos Validos"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "No pudimos registrar su solicitud, tienes campos por validar",
+        "completionMessage": "={{ $json.errores.join(' ') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        672,
+        96
+      ],
+      "id": "7fb9b2a6-a363-4d7b-a1d1-d260a2683f14",
+      "name": "Revision de la solicitud",
+      "webhookId": "4d674693-415c-44c1-915e-416f948a108e"
+    },
+    {
+      "parameters": {
+        "tableId": "tickets",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "solicitante",
+              "fieldValue": "={{ $json.nombre }}"
+            },
+            {
+              "fieldId": "correo",
+              "fieldValue": "={{ $json.correo }}"
+            },
+            {
+              "fieldId": "area",
+              "fieldValue": "={{ $json.area }}"
+            },
+            {
+              "fieldId": "descripcion",
+              "fieldValue": "={{ $json.descripcion }}"
+            },
+            {
+              "fieldId": "canal",
+              "fieldValue": "formulario"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        672,
+        -96
+      ],
+      "id": "0b5ae101-4590-4517-9e35-ff74d66b3d33",
+      "name": "Crear ticket",
+      "credentials": {
+        "supabaseApi": {
+          "id": "oHOQ4j5bNGFeH9BQ",
+          "name": "Supabase account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "pruebaseminario26@gmail.com",
+        "toEmail": "={{ $json.correo }}",
+        "subject": "=Recibimos tu solicitud {{ $json.radicado }}",
+        "emailFormat": "text",
+        "text": "=Hola {{ $json.solicitante }}, registramos tu solicitud con el radicado {{ $json.radicado }}. Te avisaremos cuando tengamos una solución o un técnico asignado.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        896,
+        -96
+      ],
+      "id": "c3bbab8a-deca-4953-a8fb-880c64898f43",
+      "name": "Confirmacion recepcion",
+      "webhookId": "c713e327-7a57-42dd-a31d-bad734a03118",
+      "credentials": {
+        "smtp": {
+          "id": "xjdgnMZvVFaJ8QTZ",
+          "name": "SMTP account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "lOZbGE6XH7fdmggT",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/lOZbGE6XH7fdmggT",
+          "cachedResultName": "TI 2 -  Procesamiento"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        1504,
+        -96
+      ],
+      "id": "a3f2aa3a-62ac-4ad8-ade3-bdc4a26e5ccd",
+      "name": "Call 'TI 2 -  Procesamiento'"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Solicitud registrada",
+        "completionMessage": "=Tu radicado es {{ $('Crear ticket').first().json.radicado }}. Consérvalo para consultar el estado.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        1728,
+        -96
+      ],
+      "id": "49958063-74c0-4cda-95ef-3c23f955c53b",
+      "name": "Solicitud Registrada",
+      "webhookId": "e2730ea9-8b62-4cf3-9d6d-da06348671a2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0668f9ec-e87e-4f51-b94d-7740edd14139",
+              "name": "radicado",
+              "value": "={{ $('Crear ticket').first().json.radicado }}",
+              "type": "string"
+            },
+            {
+              "id": "a163b69f-5423-4c58-9330-b67607ad7685",
+              "name": "solicitante",
+              "value": "={{ $('Crear ticket').first().json.solicitante }}",
+              "type": "string"
+            },
+            {
+              "id": "f0a1eb87-5f4f-4e3b-bf57-48fec08cde9a",
+              "name": "correo",
+              "value": "={{ $('Crear ticket').first().json.correo }}",
+              "type": "string"
+            },
+            {
+              "id": "41a6317c-d6c1-439e-a1e1-ff338276ae6e",
+              "name": "area",
+              "value": "={{ $('Crear ticket').first().json.area }}",
+              "type": "string"
+            },
+            {
+              "id": "657fcb74-c246-4305-bbfc-45df72c83b8b",
+              "name": "descripcion",
+              "value": "={{ $('Crear ticket').first().json.descripcion }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1280,
+        -96
+      ],
+      "id": "9d289fb0-7120-40c9-a399-a9e4e06d90af",
+      "name": "Preparar entrada para TI 2"
+    },
+    {
+      "parameters": {
+        "tableId": "ticket_historial",
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "radicado",
+              "fieldValue": "={{ $('Crear ticket1').first().json.radicado }}"
+            },
+            {
+              "fieldId": "autor",
+              "fieldValue": "n8n"
+            },
+            {
+              "fieldId": "nota",
+              "fieldValue": "Falló el correo de confirmación de recepción."
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1072,
+        64
+      ],
+      "id": "5715c383-35fb-4c95-8526-c8b27d9088e7",
+      "name": "Registrar fallo de confirmación",
+      "credentials": {
+        "supabaseApi": {
+          "id": "oHOQ4j5bNGFeH9BQ",
+          "name": "Supabase account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Formulario": {
+      "main": [
+        [
+          {
+            "node": "Limpieza",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limpieza": {
+      "main": [
+        [
+          {
+            "node": "IF - Datos Validos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - Datos Validos": {
+      "main": [
+        [
+          {
+            "node": "Crear ticket",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Revision de la solicitud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crear ticket": {
+      "main": [
+        [
+          {
+            "node": "Confirmacion recepcion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmacion recepcion": {
+      "main": [
+        [
+          {
+            "node": "Preparar entrada para TI 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar fallo de confirmación",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'TI 2 -  Procesamiento'": {
+      "main": [
+        [
+          {
+            "node": "Solicitud Registrada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar entrada para TI 2": {
+      "main": [
+        [
+          {
+            "node": "Call 'TI 2 -  Procesamiento'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar fallo de confirmación": {
+      "main": [
+        [
+          {
+            "node": "Preparar entrada para TI 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "LyOU7BAATaMRAbNx",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "1a2634ef-85e4-4006-aee3-0552f49ceb83",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0224d81812d32ee0676f6a1b049c14fca03d3d9a44a0fb64dc04c33dc9a87976"
+  },
+  "nodeGroups": [],
+  "id": "nP0gh56gADQqdsxE",
+  "tags": []
+}
