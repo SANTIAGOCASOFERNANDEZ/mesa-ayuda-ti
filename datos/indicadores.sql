@@ -1,3 +1,7 @@
+-- indicadores.sql · Mesa de ayuda de TI · Logística Pacífico S.A.S.
+-- Cuatro vistas de indicadores sobre la tabla tickets.
+-- Ejecutar después de esquema.sql y seed.sql. Se pueden volver a correr sin duplicar nada (create or replace).
+
 -- Tiempo promedio de primera respuesta, en horas
 -- (promedio de primera_respuesta - fecha_creacion en los tickets que ya fueron atendidos)
 create or replace view ind_primera_respuesta as
